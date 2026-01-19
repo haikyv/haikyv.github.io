@@ -1,0 +1,21 @@
+{{- $ga4 := "" -}}
+{{- with site.Params.analytics.google -}}
+  {{- $ga4 = .SiteVerificationTag | default .ID | default "" -}}
+{{- end -}}
+
+{{- $id := "" -}}
+{{- with site.Params.googleAnalytics -}}
+  {{- $id = . -}}
+{{- end -}}
+
+{{- $trackingID := $id | default $ga4 -}}
+{{- with $trackingID -}}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ . }}');
+</script>
+{{- end -}}
+
